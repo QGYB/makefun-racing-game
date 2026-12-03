@@ -19,7 +19,7 @@ export function startSignal(race) {
 
 export function createHud() {
   const nodes = Object.fromEntries(['phase', 'lap', 'place', 'speed', 'bar', 'time', 'best', 'order',
-    'lights', 'action', 'field-title'].map(id => [id, document.getElementById(id)]));
+    'lights', 'action', 'field-title', 'venue', 'grid'].map(id => [id, document.getElementById(id)]));
   let lastRows = '';
   let lastSignal = null;
   return (race, paused) => {
@@ -27,6 +27,8 @@ export function createHud() {
     const { player } = race;
     const results = race.phase === 'results';
     const position = order.indexOf(player);
+    nodes.venue.textContent = race.track.name.toUpperCase() + ' ◆ ' + LAPS + ' LAPS';
+    nodes.grid.hidden = !results && !paused;
     nodes.phase.textContent = paused ? 'RACE PAUSED' : phases[race.phase];
     nodes.lap.textContent = Math.min(player.laps.length + 1, LAPS) + '/' + LAPS;
     nodes.place.textContent = ordinals[position];

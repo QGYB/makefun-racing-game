@@ -56,10 +56,10 @@ function drawCar(ctx, car) {
   ctx.restore();
 }
 
-function drawPlayerMarker(ctx, car) {
+function drawPlayerMarker(ctx, car, track) {
   ctx.save();
   ctx.translate(car.x, car.y);
-  const pitStraight = car.y > 85 && car.y < 150 && car.x > 363 && car.x < 775;
+  const pitStraight = car.y < 155 && car.x > 363 && car.x < (track.id === 'quarry' ? 850 : 775);
   const labelY = pitStraight ? 20 : -35;
   ctx.fillStyle = '#14262a';
   ctx.strokeStyle = '#ffbd70';
@@ -82,9 +82,10 @@ function drawPlayerMarker(ctx, car) {
 
 export function createRenderer(canvas) {
   const ctx = canvas.getContext('2d');
-  const circuit = paintCircuit();
+  const circuits = new Map();
   return race => {
-    ctx.drawImage(circuit, 0, 0);
+    if (!circuits.has(race.track)) circuits.set(race.track, paintCircuit(race.track));
+    ctx.drawImage(circuits.get(race.track), 0, 0);
     for (const mark of race.trails) {
       ctx.save();
       ctx.translate(mark.x, mark.y);
@@ -104,6 +105,6 @@ export function createRenderer(canvas) {
     }
     race.cars.slice(1).forEach(car => drawCar(ctx, car));
     drawCar(ctx, race.player);
-    drawPlayerMarker(ctx, race.player);
+    drawPlayerMarker(ctx, race.player, race.track);
   };
 }

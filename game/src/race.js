@@ -1,15 +1,14 @@
 import { drivers, HALF_ROAD, LAPS } from './config.js';
 import { drive, gridCar, rubBumpers } from './car.js';
 import { runRival } from './rivals.js';
-import { circuitDelta, length, project, trackAt } from './track.js';
+import { tracks } from './tracks.js';
 
 const SECTORS = 4;
-const sectorLength = length / SECTORS;
 
-export function newRace(playerDriver = drivers[0]) {
+export function newRace(playerDriver = drivers[0], track = tracks[0]) {
   const rivals = drivers.filter(driver => driver !== playerDriver);
-  const cars = [playerDriver, ...rivals].map((driver, i) => gridCar(driver, i + 1, [1, 0, 2, 3][i]));
-  return { phase: 'title', countdown: 3, time: 0, cars, player: cars[0], trails: [], dust: [], sample: 0 };
+  const cars = [playerDriver, ...rivals].map((driver, i) => gridCar(driver, i + 1, [1, 0, 2, 3][i], track));
+  return { track, phase: 'title', countdown: 3, time: 0, cars, player: cars[0], trails: [], dust: [], sample: 0 };
 }
 
 export function startRace(race) {
@@ -25,7 +24,8 @@ function recordGate(car, crossing) {
   car.gate++;
 }
 
-function crossPlayerGate(car, oldX, oldY, time, dt) {
+function crossPlayerGate(car, oldX, oldY, time, dt, { trackAt, length }) {
+  const sectorLength = length / SECTORS;
   const gateProgress = car.gate * sectorLength;
   if (Math.abs(car.progress - gateProgress) > 70) return;
   const gate = trackAt(gateProgress);
@@ -52,22 +52,27 @@ export function stepRace(race, input, dt) {
     if (race.countdown <= 0) race.phase = 'race';
     return;
   }
-  if (race.phase !== 'race') return;
+  if (race.phase !== 'race' && race.phase !== 'results') return;
+  if (race.cars.every(car => car.finish !== null)) return;
+  const { track } = race;
+  const { circuitDelta, length, project } = track;
+  const sectorLength = length / SECTORS;
   race.time += dt;
   const { player } = race;
   const { x, y } = player;
   for (const rival of race.cars.slice(1)) {
     const before = rival.progress;
-    runRival(rival, player, dt);
+    runRival(rival, player, dt, track);
     const gate = rival.gate * sectorLength;
     if (rival.finish === null && before < gate && rival.progress >= gate) {
       recordGate(rival, race.time - dt + dt * (gate - before) / (rival.progress - before));
     }
   }
-  drive(player, input, dt);
+  if (race.phase === 'results') return;
+  drive(player, input, dt, track);
   for (const rival of race.cars.slice(1)) rubBumpers(player, rival);
   player.progress += circuitDelta(project(player.x, player.y).s, player.progress);
-  crossPlayerGate(player, x, y, race.time, dt);
+  crossPlayerGate(player, x, y, race.time, dt, track);
   // Keep a missed checkpoint recoverable even after another trip around the circuit.
   if (player.progress > player.gate * sectorLength + length * 0.72) player.progress -= length;
 

@@ -1,7 +1,6 @@
 import { angleDelta, clamp, HALF_ROAD } from './config.js';
-import { project, trackAt } from './track.js';
 
-export function gridCar(driver, number, slot) {
+export function gridCar(driver, number, slot, { trackAt }) {
   const progress = -30 - Math.floor(slot / 2) * 43 - (slot % 2) * 10;
   const lane = slot % 2 ? 15 : -15;
   const pose = trackAt(progress, lane);
@@ -9,7 +8,7 @@ export function gridCar(driver, number, slot) {
     slip: 0, shoulder: false, steer: 0, gate: 0, laps: [], lapStart: 0, finish: null };
 }
 
-export function drive(car, input, dt) {
+export function drive(car, input, dt, { project }) {
   car.shoulder = project(car.x, car.y).distance > HALF_ROAD - 2;
   const steerRate = 3.15 - car.speed / car.topSpeed * 1.39;
   car.steer += (input.steer - car.steer) * Math.min(1, dt * 22);

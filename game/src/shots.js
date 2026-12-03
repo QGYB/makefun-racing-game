@@ -1,8 +1,9 @@
 import { angleDelta, clamp, STEP } from './config.js';
 import { newRace, startRace, stepRace } from './race.js';
-import { cornerSpeed, trackAt } from './track.js';
+import { tracks } from './tracks.js';
 
 export function pilot(race, seed = 1) {
+  const { cornerSpeed, trackAt } = race.track;
   const car = race.player;
   const lane = 11 + (seed % 7);
   const look = trackAt(car.progress + 15 + car.speed * 0.13, lane);
@@ -16,12 +17,12 @@ export function pilot(race, seed = 1) {
   };
 }
 
-export function stageShot(name, seed = 1) {
-  const race = newRace();
+export function stageShot(name, seed = 1, track = tracks[0]) {
+  const race = newRace(undefined, track);
   if (name === 'garage') return race;
   startRace(race);
-  const limit = { start: 4.05, play: 8.1, overtake: 5.85, end: 180 }[name] ?? 4.05;
-  for (let step = 0; step < limit / STEP && race.phase !== 'results'; step++) {
+  const limit = { start: 4.05, play: track.id === 'quarry' ? 21.4 : 8.1, overtake: 5.85, end: 180 }[name] ?? 4.05;
+  for (let step = 0; step < limit / STEP && race.cars.some(car => car.finish === null); step++) {
     stepRace(race, pilot(race, seed), STEP);
   }
   return race;

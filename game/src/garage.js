@@ -10,6 +10,7 @@ export function createGarage(select) {
     ['TOP SPEED', 'topSpeed', 345],
     ['GRIP', 'grip', 12],
     ['ACCEL', 'accel', 181],
+    ['BRAKES', 'braking', 310],
   ];
   panel.innerHTML = '<small>GARAGE · SELECT 1–3</small>';
   const cards = garageCars.map((car, index) => {

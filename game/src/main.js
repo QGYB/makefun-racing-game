@@ -6,6 +6,8 @@ import { bindInput } from './input.js';
 import { newRace, startRace, stepRace } from './race.js';
 import { createRenderer } from './render.js';
 import { stageShot } from './shots.js';
+import { tracks } from './tracks.js';
+import { createTrackSelect } from './trackSelect.js';
 
 const params = new URLSearchParams(location.search);
 const shot = params.get('shot');
@@ -13,7 +15,8 @@ const seed = Number(params.get('seed')) || 1;
 const drawTrack = createRenderer(document.querySelector('#track'));
 const drawHud = createHud();
 const audio = raceAudio();
-let race = shot ? stageShot(shot, seed) : newRace();
+let track = tracks.find(item => item.id === params.get('track')) ?? tracks[0];
+let race = shot ? stageShot(shot, seed, track) : newRace(undefined, track);
 let frozen = Boolean(shot);
 let paused = false;
 let previous = performance.now();
@@ -22,18 +25,38 @@ let selected = 0;
 const drawGarage = createGarage(index => {
   if (race.phase !== 'title') return;
   selected = index;
-  race = newRace(garageCars[selected]);
-  drawGarage(true, selected);
+  showGrid();
 });
-drawGarage(race.phase === 'title', selected);
+const drawTrackSelect = createTrackSelect(nextTrack => {
+  if (race.phase !== 'title') return;
+  track = nextTrack;
+  showGrid();
+});
+
+function drawMenus() {
+  const visible = race.phase === 'title';
+  document.querySelector('#cabinet').classList.toggle('setup', visible);
+  drawGarage(visible, selected);
+  drawTrackSelect(visible, track);
+}
+
+function showGrid() {
+  paused = false;
+  elapsed = 0;
+  race = newRace(garageCars[selected], track);
+  drawMenus();
+}
+
+document.querySelector('#grid').onclick = showGrid;
+drawMenus();
 
 function restart() {
   frozen = false;
   paused = false;
   elapsed = 0;
-  race = newRace(garageCars[selected]);
+  race = newRace(garageCars[selected], track);
   startRace(race);
-  drawGarage(false, selected);
+  drawMenus();
 }
 
 function pause(onlyPause = false) {
