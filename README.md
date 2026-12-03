@@ -29,17 +29,19 @@ Brake on the approach to East Hairpin, then release the brake as you unwind the 
 
 Each lap requires the sector checkpoints in order and a forward crossing of the painted finish line. Three laps give you a final position, total time and individual splits, with the fastest lap marked in the results. The first split includes the standing start.
 
-Each garage car wants a different line. The balanced COPPER prototype can brake in a straight line and take a late apex. The fast SURGE roadster needs the earliest braking point and more room for its drift. The KITE coupe gives up straight-line speed for stronger brakes and enough grip to carry speed through the Low Tide Esses.
+The garage puts all three cars in one full-width row under the track, with larger 216 × 68 silhouettes and taller, 20-pixel stat bars that show numeric values such as TOP SPEED 302. Press 1–3 or click a card to select a car. The balanced COPPER prototype can brake in a straight line and take a late apex. The fast SURGE roadster needs the earliest braking point and more room for its drift. The KITE coupe gives up straight-line speed for stronger brakes and enough grip to carry speed through the Low Tide Esses.
 
-Tidal Basin links sweeping bends around the water. Red Quarry gives you a long run up to speed before the north corner, then asks you to brake again for the deep cutback and west switchback. The circuit cards preview both shapes, and brake boards mark key approach distances.
+Press 4 or 5 or click a circuit card to choose a track. Tidal Basin links sweeping bends around the water. Red Quarry gives you a long run up to speed before the north corner, then asks you to brake again for the deep cutback and west switchback. The circuit cards preview both shapes, and brake boards mark key approach distances.
 
-Use `?shot=start|play|overtake|end&track=tidal|quarry&seed=1` to replay a seeded steering pilot through the same timed race used for keyboard play. Use `?shot=garage` to show the starting grid with car and circuit selection.
+Use `?shot=start|play|overtake|end&track=tidal|quarry&seed=1` to replay a seeded steering pilot through the same timed race used for keyboard play. The start shot freezes on lap 1 of 3 with all four cars on the grid, a large 2 and two red lights. Use `?shot=garage` to show the starting grid with car and circuit selection.
+
+The new [driftMarks.js](game/src/driftMarks.js) module manages the paired tyre marks left by drifting player and rival cars.
 
 ## Screenshots
 
 | View | JPEG | Size |
 | --- | --- | ---: |
-| Red Quarry, lap 2 | [1-red-quarry.jpg](screenshots/1-red-quarry.jpg) | 176,427 bytes |
-| Garage and circuit selection | [2-garage.jpg](screenshots/2-garage.jpg) | 186,700 bytes |
-| Tidal Basin, East Hairpin approach | [3-overtake.jpg](screenshots/3-overtake.jpg) | 175,180 bytes |
-| Red Quarry, first-place finish | [4-finish.jpg](screenshots/4-finish.jpg) | 178,279 bytes |
+| Cover, Red Quarry lap 2 | [1-red-quarry.jpg](screenshots/1-red-quarry.jpg) | 145,928 bytes |
+| Redesigned garage and circuit selection | [2-garage.jpg](screenshots/2-garage.jpg) | 131,964 bytes |
+| Starting grid countdown | [3-start.jpg](screenshots/3-start.jpg) | 138,488 bytes |
+| Red Quarry, first-place finish | [4-finish.jpg](screenshots/4-finish.jpg) | 148,157 bytes |
