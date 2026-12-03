@@ -21,7 +21,7 @@ export function stageShot(name, seed = 1, track = tracks[0]) {
   const race = newRace(undefined, track);
   if (name === 'garage') return race;
   startRace(race);
-  const limit = { start: 4.05, play: track.id === 'quarry' ? 21.4 : 8.1, overtake: 5.85, end: 180 }[name] ?? 4.05;
+  const limit = { start: 1.5, play: track.id === 'quarry' ? 21.4 : 8.1, overtake: 5.85, end: 180 }[name] ?? 4.05;
   for (let step = 0; step < limit / STEP && race.cars.some(car => car.finish === null); step++) {
     stepRace(race, pilot(race, seed), STEP);
   }
