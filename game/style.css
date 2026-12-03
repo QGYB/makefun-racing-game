@@ -25,6 +25,14 @@ aside { background: #17282c; border: 1px solid var(--edge); padding: clamp(10px,
 .timing { display: grid; gap: 7px; }
 .timing div { display: flex; justify-content: space-between; gap: 5px; }
 .timing b { color: #f4efe2; }
+#garage:not([hidden]) { display: grid; gap: 4px; grid-column: 1 / -1; }
+.garage-card { width: 100%; text-align: left; padding: 4px 8px; display: grid; gap: 1px; }
+.garage-card[aria-pressed="true"] { border-color: var(--car-color); background: #27393a; }
+.garage-card b { color: var(--car-color); font-size: 12px; }
+.garage-card > span { color: var(--muted); letter-spacing: 0; font-size: 10px; }
+.garage-stat { display: grid; grid-template-columns: 72px 1fr; align-items: center; }
+.garage-stat meter { width: 100%; height: 7px; }
+.garage-stat meter::-webkit-meter-optimum-value { background: var(--car-color); }
 ol { margin: 6px 0 0; padding: 0; list-style: none; }
 li { display: grid; grid-template-columns: 20px 8px 1fr auto; align-items: center; gap: 7px; border-top: 1px solid var(--edge); padding: 6px 0; font: 750 12px ui-monospace, monospace; }
 li i { height: 8px; background: var(--livery); }
