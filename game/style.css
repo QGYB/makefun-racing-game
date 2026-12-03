@@ -27,18 +27,19 @@ aside { background: #17282c; border: 1px solid var(--edge); padding: clamp(10px,
 .timing b { color: #f4efe2; }
 #garage:not([hidden]) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; grid-column: 1 / -1; }
 #garage > small { grid-column: 1 / -1; color: var(--amber); font-size: 15px; }
-.garage-card { min-width: 0; text-align: left; padding: 10px 14px; display: grid; gap: 4px; background: #17282c; }
+.garage-card { min-width: 0; text-align: left; padding: 8px 14px; display: grid; gap: 4px; background: #17282c; }
 .garage-card[aria-pressed="true"] { border-color: var(--car-color); background: #27393a; }
 .garage-card b { color: var(--car-color); font-size: 24px; }
 .garage-note { color: var(--muted); letter-spacing: 0; font-size: 13px; }
-.garage-card canvas { height: 68px; }
-.garage-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+.garage-card canvas { height: 60px; }
+.garage-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 16px; }
 .garage-stat { display: grid; grid-template-columns: 1fr auto; align-items: center; color: #f4efe2; font-size: 15px; letter-spacing: 0; }
 .garage-stat strong { color: var(--car-color); font-size: 18px; }
 .garage-stat meter { grid-column: 1 / -1; width: 100%; height: 20px; }
 .garage-stat meter::-webkit-meter-bar { background: #0e1c20; border: 0; border-radius: 0; }
 .garage-stat meter::-webkit-meter-optimum-value { background: var(--car-color); }
-.setup .course { height: clamp(300px, 54vh, 520px); background: #0e1c20; }
+.setup .layout { gap: 10px 13px; }
+.setup .course { height: clamp(280px, 47vh, 520px); background: #0e1c20; }
 .setup #track-select { gap: 12px; }
 .setup .track-card { grid-template-columns: 76px 1fr; padding: 10px; }
 .setup .track-card b { font-size: 16px; }
