@@ -12,7 +12,7 @@
 <main id="cabinet">
   <header>
     <div class="brand"><span aria-hidden="true">◢</span> COPPERWAKE <i>GP</i></div>
-    <div class="venue">THE TIDAL CIRCUIT <span>◆</span> COASTAL SPRINT</div>
+    <div class="venue" id="venue">TIDAL BASIN ◆ 3 LAPS</div>
     <button id="sound" aria-pressed="false">SOUND OFF</button>
   </header>
   <section class="layout">
@@ -30,7 +30,8 @@
       <div class="timing"><div>RACE TIME <b id="time">0:00.000</b></div><div>BEST LAP <b id="best">—</b></div></div>
       <div id="field"><small id="field-title">RUNNING ORDER</small><ol id="order"></ol></div>
       <div id="garage" aria-label="Car garage" hidden></div>
-      <div class="actions"><button id="action">START RACE</button><button id="restart" title="Restart (R)">↻</button></div>
+      <div id="track-select" aria-label="Circuit selection" hidden><small>CIRCUIT · SELECT 4–5</small></div>
+      <div class="actions"><button id="action">START RACE</button><button id="grid" hidden>GARAGE</button><button id="restart" title="Restart (R)">↻</button></div>
     </aside>
   </section>
   <footer><span><kbd>↑ ↓</kbd> THROTTLE / BRAKE <kbd>← →</kbd> STEER</span><span><kbd>P</kbd> PAUSE <kbd>R</kbd> RESTART</span></footer>
