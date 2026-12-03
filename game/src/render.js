@@ -61,23 +61,31 @@ function drawPlayerMarker(ctx, car, track) {
   ctx.save();
   ctx.translate(car.x, car.y);
   const pitStraight = car.y < 155 && car.x > 363 && car.x < (track.id === 'quarry' ? 850 : 775);
-  const labelY = pitStraight ? 20 : -35;
+  const northTurn = track.id === 'quarry' && car.x > 870 && car.y < 235;
+  const labelX = northTurn ? 22 : -19;
+  const labelY = northTurn ? -8 : pitStraight ? 20 : -35;
   ctx.fillStyle = '#14262a';
   ctx.strokeStyle = '#ffbd70';
   ctx.lineWidth = 1.3;
-  ctx.fillRect(-19, labelY, 38, 16);
-  ctx.strokeRect(-19, labelY, 38, 16);
+  ctx.fillRect(labelX, labelY, 38, 16);
+  ctx.strokeRect(labelX, labelY, 38, 16);
   ctx.beginPath();
-  const base = pitStraight ? labelY : labelY + 16;
-  ctx.moveTo(-4, base);
-  ctx.lineTo(4, base);
-  ctx.lineTo(0, pitStraight ? base - 5 : base + 5);
+  if (northTurn) {
+    ctx.moveTo(labelX, -4);
+    ctx.lineTo(labelX, 4);
+    ctx.lineTo(labelX - 5, 0);
+  } else {
+    const base = pitStraight ? labelY : labelY + 16;
+    ctx.moveTo(-4, base);
+    ctx.lineTo(4, base);
+    ctx.lineTo(0, pitStraight ? base - 5 : base + 5);
+  }
   ctx.closePath();
   ctx.fillStyle = '#ffbd70';
   ctx.fill();
   ctx.font = '900 11px monospace';
   ctx.textAlign = 'center';
-  ctx.fillText('YOU', 0, labelY + 12);
+  ctx.fillText('YOU', labelX + 19, labelY + 12);
   ctx.restore();
 }
 

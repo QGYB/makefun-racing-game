@@ -39,11 +39,12 @@ export function trimDriftMarks({ segments }, time) {
 
 export function drawDriftMarks(ctx, { segments }, time) {
   ctx.save();
-  ctx.strokeStyle = '#13171a';
-  ctx.lineWidth = 2.1;
+  ctx.strokeStyle = '#e0e6e3';
+  ctx.lineWidth = 3.2;
   ctx.lineCap = 'round';
   for (const { from, to } of segments) {
-    ctx.globalAlpha = 0.76 * Math.max(0, 1 - (time - to.time) / lifetime);
+    const freshness = Math.max(0, 1 - (time - to.time) / lifetime);
+    ctx.globalAlpha = 0.88 * freshness ** 5;
     ctx.beginPath();
     ctx.moveTo(...from.left);
     ctx.lineTo(...to.left);
