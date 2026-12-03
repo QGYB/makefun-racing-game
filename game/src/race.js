@@ -1,5 +1,6 @@
-import { drivers, HALF_ROAD, LAPS } from './config.js';
+import { angleDelta, drivers, HALF_ROAD, LAPS } from './config.js';
 import { drive, gridCar, rubBumpers } from './car.js';
+import { createDriftMarks, recordDriftMark, trimDriftMarks } from './driftMarks.js';
 import { runRival } from './rivals.js';
 import { tracks } from './tracks.js';
 
@@ -8,7 +9,7 @@ const SECTORS = 4;
 export function newRace(playerDriver = drivers[0], track = tracks[0]) {
   const rivals = drivers.filter(driver => driver !== playerDriver);
   const cars = [playerDriver, ...rivals].map((driver, i) => gridCar(driver, i + 1, [1, 0, 2, 3][i], track));
-  return { track, phase: 'title', countdown: 3, time: 0, cars, player: cars[0], trails: [], dust: [], sample: 0 };
+  return { track, phase: 'title', countdown: 3, time: 0, cars, player: cars[0], driftMarks: createDriftMarks(), dust: [], sample: 0 };
 }
 
 export function startRace(race) {
@@ -62,12 +63,16 @@ export function stepRace(race, input, dt) {
   const { x, y } = player;
   for (const rival of race.cars.slice(1)) {
     const before = rival.progress;
+    const { speed, heading } = rival;
     runRival(rival, player, dt, track);
+    const turning = Math.abs(angleDelta(rival.heading, heading)) / dt;
+    recordDriftMark(race, rival, speed - rival.speed > 85 * dt || turning > 0.85);
     const gate = rival.gate * sectorLength;
     if (rival.finish === null && before < gate && rival.progress >= gate) {
       recordGate(rival, race.time - dt + dt * (gate - before) / (rival.progress - before));
     }
   }
+  trimDriftMarks(race.driftMarks, race.time);
   if (race.phase === 'results') return;
   drive(player, input, dt, track);
   for (const rival of race.cars.slice(1)) rubBumpers(player, rival);
@@ -76,13 +81,10 @@ export function stepRace(race, input, dt) {
   // Keep a missed checkpoint recoverable even after another trip around the circuit.
   if (player.progress > player.gate * sectorLength + length * 0.72) player.progress -= length;
 
-  race.sample++;
-  if (race.sample % 3 === 0 && player.speed > 65) {
-    const mark = { x: player.x, y: player.y, heading: player.heading, time: race.time };
-    if (player.shoulder) race.dust.push(mark);
-    else if (Math.abs(player.slip) > 0.14 || input.brake > 0.24) race.trails.push(mark);
+  recordDriftMark(race, player, !player.shoulder && (Math.abs(player.slip) > 0.14 || input.brake > 0.24));
+  if (++race.sample % 3 === 0 && player.speed > 65 && player.shoulder) {
+    race.dust.push({ x: player.x, y: player.y, time: race.time });
   }
-  while (race.trails.length && race.time - race.trails[0].time > 9) race.trails.shift();
   while (race.dust.length && race.time - race.dust[0].time > 0.65) race.dust.shift();
   if (player.finish !== null) race.phase = 'results';
 }

@@ -1,4 +1,5 @@
 import { drivers } from './config.js';
+import { drawCar } from './render.js';
 
 export const garageCars = [drivers[0], drivers[2], drivers[3]];
 
@@ -18,9 +19,13 @@ export function createGarage(select) {
     card.type = 'button';
     card.className = 'garage-card';
     card.style.setProperty('--car-color', car.color);
-    card.innerHTML = `<b>${index + 1} · ${car.name}</b><span>${notes[index]}</span>` +
+    card.innerHTML = `<b>${index + 1} · ${car.name}</b><span class="garage-note">${notes[index]}</span><canvas width="216" height="68" aria-hidden="true"></canvas><span class="garage-stats">` +
       stats.map(([label, key, max]) =>
-        `<span class="garage-stat">${label}<meter aria-label="${label}" min="0" max="${max}" value="${car[key]}"></meter></span>`).join('');
+        `<span class="garage-stat"><span>${label}</span><strong>${car[key]}</strong><meter aria-label="${label}" min="0" max="${max}" value="${car[key]}"></meter></span>`).join('') + '</span>';
+    const ctx = card.querySelector('canvas').getContext('2d');
+    ctx.translate(108, 33);
+    ctx.scale(3, 3);
+    drawCar(ctx, { ...car, x: 0, y: 0, heading: 0, speed: 0, finish: null });
     card.onclick = () => select(index);
     panel.append(card);
     return card;

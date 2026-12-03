@@ -1,4 +1,5 @@
 import { paintCircuit } from './scenery.js';
+import { drawDriftMarks } from './driftMarks.js';
 
 const outlines = {
   prototype: [[-17,-7],[-13,-9],[-3,-9],[2,-6],[9,-9],[15,-9],[17,-5],[17,5],[15,9],[9,9],[2,6],[-3,9],[-13,9],[-17,7]],
@@ -7,7 +8,7 @@ const outlines = {
   coupe: [[-15,-5],[-12,-8],[10,-8],[15,-5],[17,0],[15,5],[10,8],[-12,8],[-15,5]],
 };
 
-function drawCar(ctx, car) {
+export function drawCar(ctx, car) {
   ctx.save();
   ctx.translate(car.x, car.y);
   ctx.rotate(car.heading);
@@ -86,16 +87,7 @@ export function createRenderer(canvas) {
   return race => {
     if (!circuits.has(race.track)) circuits.set(race.track, paintCircuit(race.track));
     ctx.drawImage(circuits.get(race.track), 0, 0);
-    for (const mark of race.trails) {
-      ctx.save();
-      ctx.translate(mark.x, mark.y);
-      ctx.rotate(mark.heading);
-      ctx.globalAlpha = Math.max(0, 0.58 * (1 - (race.time - mark.time) / 9));
-      ctx.fillStyle = '#191d21';
-      ctx.fillRect(-9, -6.5, 5.5, 2);
-      ctx.fillRect(-9, 5, 5.5, 2);
-      ctx.restore();
-    }
+    drawDriftMarks(ctx, race.driftMarks, race.time);
     for (const puff of race.dust) {
       const age = race.time - puff.time;
       ctx.beginPath();

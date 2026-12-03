@@ -47,7 +47,7 @@ export function createHud() {
     const signal = paused ? '' : startSignal(race);
     const banner = results ? 'RACE COMPLETE' : paused ? 'PAUSED' : signal;
     if (banner !== lastSignal) {
-      nodes.lights.className = signal === 'GO' || results ? 'go' : '';
+      nodes.lights.className = signal === 'GO' || results ? 'go' : signal ? 'countdown' : '';
       nodes.lights.replaceChildren();
       if (signal && signal !== 'GO') {
         for (let i = 0; i < 3; i++) {
