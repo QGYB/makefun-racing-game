@@ -1,5 +1,6 @@
 import { raceAudio } from './audio.js';
 import { STEP } from './config.js';
+import { createGarage, garageCars } from './garage.js';
 import { createHud, startSignal } from './hud.js';
 import { bindInput } from './input.js';
 import { newRace, startRace, stepRace } from './race.js';
@@ -17,13 +18,22 @@ let frozen = Boolean(shot);
 let paused = false;
 let previous = performance.now();
 let elapsed = 0;
+let selected = 0;
+const drawGarage = createGarage(index => {
+  if (race.phase !== 'title') return;
+  selected = index;
+  race = newRace(garageCars[selected]);
+  drawGarage(true, selected);
+});
+drawGarage(race.phase === 'title', selected);
 
 function restart() {
   frozen = false;
   paused = false;
   elapsed = 0;
-  race = newRace();
+  race = newRace(garageCars[selected]);
   startRace(race);
+  drawGarage(false, selected);
 }
 
 function pause(onlyPause = false) {

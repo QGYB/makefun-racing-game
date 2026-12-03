@@ -6,8 +6,9 @@ import { circuitDelta, length, project, trackAt } from './track.js';
 const SECTORS = 4;
 const sectorLength = length / SECTORS;
 
-export function newRace() {
-  const cars = drivers.map((driver, i) => gridCar(driver, i + 1, [1, 0, 2, 3][i]));
+export function newRace(playerDriver = drivers[0]) {
+  const rivals = drivers.filter(driver => driver !== playerDriver);
+  const cars = [playerDriver, ...rivals].map((driver, i) => gridCar(driver, i + 1, [1, 0, 2, 3][i]));
   return { phase: 'title', countdown: 3, time: 0, cars, player: cars[0], trails: [], dust: [], sample: 0 };
 }
 

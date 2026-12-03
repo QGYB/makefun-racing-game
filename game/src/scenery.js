@@ -242,6 +242,23 @@ function mapLabels(ctx) {
   ctx.fillText('25 m', 67, 654);
 }
 
+function brakeBoards(ctx) {
+  for (const [apex, side] of [[{ x: 920, y: 232 }, 1], [{ x: 360, y: 471 }, -1]]) {
+    const { s } = project(apex.x, apex.y);
+    for (const distance of [100, 50]) {
+      const { x, y } = trackAt(s - distance, side * (HALF_ROAD + 22));
+      ctx.fillStyle = '#253636';
+      ctx.fillRect(x - 17, y - 10, 34, 20);
+      ctx.fillStyle = '#fff0cc';
+      ctx.fillRect(x - 15, y - 8, 30, 16);
+      ctx.fillStyle = '#202b2a';
+      ctx.font = '900 13px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(String(distance), x, y + 5);
+    }
+  }
+}
+
 export function paintCircuit() {
   const surface = document.createElement('canvas');
   surface.width = 1000;
@@ -252,5 +269,6 @@ export function paintCircuit() {
   asphalt(ctx, random);
   pitComplex(ctx, random);
   mapLabels(ctx);
+  brakeBoards(ctx);
   return surface;
 }

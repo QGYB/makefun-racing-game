@@ -1,4 +1,4 @@
-import { KMH, LAPS, MAX_SPEED } from './config.js';
+import { KMH, LAPS } from './config.js';
 import { runningOrder } from './race.js';
 
 const ordinals = ['1ST', '2ND', '3RD', '4TH'];
@@ -31,7 +31,7 @@ export function createHud() {
     nodes.lap.textContent = Math.min(player.laps.length + 1, LAPS) + '/' + LAPS;
     nodes.place.textContent = ordinals[position];
     nodes.speed.textContent = String(Math.round(player.speed * KMH)).padStart(3, '0');
-    nodes.bar.style.width = 100 * player.speed / MAX_SPEED + '%';
+    nodes.bar.style.width = 100 * player.speed / player.topSpeed + '%';
     nodes.time.textContent = formatTime(player.finish ?? race.time);
     nodes.best.textContent = player.laps.length ? formatTime(Math.min(...player.laps)) : '—';
     nodes.action.textContent = paused ? 'RESUME' : actionLabels[race.phase];
