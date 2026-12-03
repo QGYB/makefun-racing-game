@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101c20">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<title>Copperwake GP</title>
+</head>
+<body>
+<main id="cabinet">
+  <header>
+    <div class="brand"><span aria-hidden="true">◢</span> COPPERWAKE <i>GP</i></div>
+    <div class="venue">THE TIDAL CIRCUIT <span>◆</span> COASTAL SPRINT</div>
+    <button id="sound" aria-pressed="false">SOUND OFF</button>
+  </header>
+  <section class="layout">
+    <div class="course">
+      <canvas id="track" width="1000" height="680" aria-label="Overhead view of the Copperwake race circuit"></canvas>
+      <div id="lights" aria-live="polite"></div>
+    </div>
+    <aside>
+      <div class="eyebrow" id="phase">STARTING GRID</div>
+      <div class="gauges">
+        <div><small>LAP</small><strong id="lap">1/3</strong></div>
+        <div><small>POSITION</small><strong id="place">2ND</strong></div>
+      </div>
+      <div class="speed"><small>SPEED <span>KM/H</span></small><strong id="speed">000</strong><div class="meter"><i id="bar"></i></div></div>
+      <div class="timing"><div>RACE TIME <b id="time">0:00.000</b></div><div>BEST LAP <b id="best">—</b></div></div>
+      <div><small id="field-title">RUNNING ORDER</small><ol id="order"></ol></div>
+      <div class="actions"><button id="action">START RACE</button><button id="restart" title="Restart (R)">↻</button></div>
+    </aside>
+  </section>
+  <footer><span><kbd>↑ ↓</kbd> THROTTLE / BRAKE <kbd>← →</kbd> STEER</span><span><kbd>P</kbd> PAUSE <kbd>R</kbd> RESTART</span></footer>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
